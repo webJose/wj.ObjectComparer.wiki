@@ -1,6 +1,4 @@
-[[https://github.com/webJose/wj.ObjectComparer/blob/master/Logo_64.png|alt=webJose's ObjectComparer]]
-
-# String Coercion
+# String Coercion ![webJose's ObjectComparer](https://github.com/webJose/wj.ObjectComparer/blob/master/Logo_32.png)
 
 [(Esta página en Español)](String-Coercion-es)
 

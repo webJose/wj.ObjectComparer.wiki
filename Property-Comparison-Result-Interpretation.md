@@ -1,6 +1,4 @@
-[[https://github.com/webJose/wj.ObjectComparer/blob/master/Logo_64.png|alt=webJose's ObjectComparer]]
-
-# Property Comparison Result Interpretation
+# Property Comparison Result Interpretation ![webJose's ObjectComparer](https://github.com/webJose/wj.ObjectComparer/blob/master/Logo_32.png)
 
 [(Esta página en Español)](Property-Comparison-Result-Interpretation-es)
 
