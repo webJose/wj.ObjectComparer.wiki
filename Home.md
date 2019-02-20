@@ -39,14 +39,14 @@ Once scanning has taken place for all involved data types, comparison can take p
 Scanning, or Registration, takes place when:
 
 * [A data type is explicitly registered with the scanner](Attributed-Configuration)
-* [A data type is configured via code using Fluent Interface type configuration](Fluent-Interface-Type-Configuration)
-* [A comparer configuration object is used to configure a comparer object locally using Fluent Interface comparer configuration](Fluent-Interface-Comparer-Configuration)
+* [A data type is configured via code using fluent interface type configuration](Fluent-Interface-Type-Configuration)
+* [A comparer configuration object is used to configure a comparer object locally using fluent interface comparer configuration](Fluent-Interface-Comparer-Configuration)
 
 ### Optional Step 2:  Customize Property Value Comparison
 
 This step is optional, but rewarding.  As mentioned in the **Introduction**, property comparison yields **inequality** results.  What does this mean?  It means that the property values are compared to one another in a way that it is possible to know not only that values are equal or not, but if one value is considered to be **less (or greater)** than the other.  This is possible because property value comparison is done using implementations of the `IComparer` interface.
 
-There are two ways to provide this functionality to user-defined property data types.  You can read all about this topic in the [Property Value Comparison Customization](Property-Value-Comparison-Customization) page.
+There are two ways to provide this functionality to user-defined property data types:  The data type may implement `IComparable`, or a custom `IComparer` object may be provided.  You can read all about this topic in the [Property Value Comparison Customization](Property-Value-Comparison-Customization) page.
 
 ### Step 3:  Object Comparison
 
@@ -54,15 +54,15 @@ Once the data types involved in object comparison have been scanned, it is time 
 
 The comparison routine produces a Boolean value that summarizes the comparison:  It will be `True` if at least one property value comparison yielded a `ComparisonResult.NotEqual` result; otherwise, the value will be `False`.
 
-Additionally, there are overloads of the `Compare()` method that return a collection of `PropertyComparisonResult` objects.  There will be one of said objects per property found in the object passed as first object in the call to the `Compare()` method.  Properties found in the second object that do not have a match in the first object will not produce one of these objects.
+Additionally, the `Compare()` overloads are capable of returning a collection of `PropertyComparisonResult` objects.  There will be one of said objects per property found in the object passed as first object in the call to the `Compare()` method.  This first object is referred to as the source object; the second object is referred to as the target object.  Properties found in the target object that do not have a match in the source object will not produce one of these objects.
 
-Each of these objects contain relevant information about how the comparison was made, including any property maps used, and a `Result` property containing the most important piece of data:  How the property values compared to one another.  To find out more about how to interpret this value, refer to the [Property Comparison Result Interpretation](Property-Comparison-Result-Interpretation) page.
+Each of these result objects contain relevant information about how the comparison was made, including any property maps used, and a `Result` property containing the most important piece of data:  How the property values compared to one another.  To find out more about how to interpret this value, refer to the [Property Comparison Result Interpretation](Property-Comparison-Result-Interpretation) page.
 
 ## Quickstart Samples
 
 ### Compare DTO Against ViewModel in Unit Testing
 
-This example is a unit test that aims to ensure that the object mapper used in an application does not miss any properties.  The cool thing about this is that properties do not need to be added or removed as the application evolves.  Type scanning will always pick up all the latest property set for both data types.  This means that the unit test automatically updates itself to include all the latest property name and type modifications.
+This example is a unit test that aims to ensure that the object mapper used in an application does not miss any properties.  The cool thing about this is that properties do not need to be added or removed to or from the list of assertions as the application evolves.  Type scanning will always pick up all the latest property set for both data types.  This means that the unit test automatically updates itself to include all the latest property name and type modifications, additions and deletions.
 
 ```c#
 [Test]
