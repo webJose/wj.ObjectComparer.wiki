@@ -1,7 +1,6 @@
-# Attributed Configuration
+# Attributed Configuration ![webJose's ObjectComparer](https://github.com/webJose/wj.ObjectComparer/blob/master/Logo_64.png)
 
 [(Esta página en Español)](Attributed-Configuration-es)
-![webJose's ObjectComparer](https://github.com/webJose/wj.ObjectComparer/blob/master/Logo_64.png)
 
 As stated in the [home page](Home#optional-step-0--Attributed-Configuration), one way to customize per-property object comparison is to use special attributes in the data types and its properties.
 
