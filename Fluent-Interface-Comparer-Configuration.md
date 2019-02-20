@@ -1,4 +1,4 @@
-![webJose's ObjectComparer](../blob/master/Logo_64.png)
+[[https://github.com/webJose/wj.ObjectComparer/blob/master/Logo_64.png|alt=webJose's ObjectComparer]]
 
 # Fluent Interface Comparer Configuration
 
