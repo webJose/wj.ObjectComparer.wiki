@@ -1,4 +1,6 @@
-# wj.ObjectComparer wiki!
+![webJose's ObjectComparer](../blob/master/Logo_64.png)
+
+# wj.ObjectComparer Wiki
 
 [(Esta página en Español)](Home-es)
 
@@ -15,15 +17,15 @@ Welcome!  This is a library capable of comparing objects of the same type or ent
 
 ## How It Works
 
-### Optional Step 0:  Attributed Comparison Customization
+### Optional Step 0:  Attributed Configuration
 
-It is best to understand the basic process before talking about this step.  Kindly move to the next step and once you have understood how this library works, come back and read more about [Attributed Comparison Customization](Attributed-Comparison-Customization).
+It is best to understand the basic process before talking about this step.  Kindly move to the next step and once you have understood how this library works, come back and read more about [Attributed Configuration](Attributed-Configuration).
 
 ### Step 1:  Data Type Scanning
 
 Property discovery is based on *Reflection*.  Since reflection is costly, this library will *not* execute reflection-based code automatically.  You are in control of what gets scanned (see below) and when.  This is the first step, and it is mandatory.
 
-There are three ways to trigger scanning.  **Scanning**, also known as **Registration**, is the process of obtaining property information for a specific data type (like a class or a struct).  An object cannot be part of the comparison process unless its data type has been scanned.  **Scanning** is thread-safe and holds type information during the entire life cycle of an application.  It is also usually performed at the beginning of the application, but of course, you, the developer, is free to place the calls anywhere you see fit, as long as they take place *before* object comparison.
+There are three ways to trigger scanning.  **Scanning**, also known as **Registration**, is the process of obtaining property information for a specific data type (like a class or a struct).  An object cannot be part of the comparison process unless its data type has been scanned.  **Scanning** is thread-safe and holds type information during the entire life cycle of an application.  It is also usually performed at the beginning of the application, but of course, you, as the developer, are free to place the calls anywhere you see fit, as long as they take place *before* object comparison.
 
 Scanning will pick up the following pieces of information:
 
@@ -34,11 +36,17 @@ Scanning will pick up the following pieces of information:
 
 Once scanning has taken place for all involved data types, comparison can take place.
 
+Scanning, or Registration, takes place when:
+
+* [A data type is explicitly registered with the scanner](Attributed-Configuration)
+* [A data type is configured via code using Fluent Interface type configuration](Fluent-Interface-Type-Configuration)
+* [A comparer configuration object is used to configure a comparer object locally using Fluent Interface comparer configuration](Fluent-Interface-Comparer-Configuration)
+
 ### Optional Step 2:  Customize Property Value Comparison
 
 This step is optional, but rewarding.  As mentioned in the **Introduction**, property comparison yields **inequality** results.  What does this mean?  It means that the property values are compared to one another in a way that it is possible to know not only that values are equal or not, but if one value is considered to be **less (or greater)** than the other.  This is possible because property value comparison is done using implementations of the `IComparer` interface.
 
-There are two ways to provide this functionality to user-defined property data types.  You can read all about this topic in the [Customize Property Value Comparison](Customize-Property-Value-Comparison) page.
+There are two ways to provide this functionality to user-defined property data types.  You can read all about this topic in the [Property Value Comparison Customization](Property-Value-Comparison-Customization) page.
 
 ### Step 3:  Object Comparison
 
@@ -64,7 +72,7 @@ public void TestPersonDtoToPersonVMMapping()
     //Arrange.
     Scanner.RegisterType<PersonDto>();
     Scanner.RegisterType<PersonVM>();
-    PersonDto dto = DtoHelpers.CreatePersonDto();    
+    PersonDto dto = DtoHelpers.CreatePersonDto();
     ObjectComparer oc = ObjectComparer.Create<PersonVM, PersonDto>();
     //Load the application's automatic object mapper configuration.
     LoadAutoMapperConfig();
@@ -112,12 +120,14 @@ public IActionResult SavePurchaseOrder(PurchaseOrder order, CancellationToken ca
 }
 ```
 
+If you would like to know more about property comparison results, see [this wiki page](Property-Comparison-Result-Interpretation).
+
 ## Additional Information
 
 It is usually always necessary to customize property comparison.  Customization allows you to either map a property to another of a different name, or to ignore a property.  There is more than one way to do this:
 
-* [Attributed Comparison Customization](Attributed-Comparison-Customization)
-* [Fluent Syntax Type Configuration](Fluent-Syntax-Type-Configuration)
-* [Fluent Syntax Comparer Configuration](Fluent-Syntax-Comparer-Configuration)
+* [Attributed Configuration](Attributed-Configuration)
+* [Fluent Interface Type Configuration](Fluent-Interface-Type-Configuration)
+* [Fluent Interface Comparer Configuration](Fluent-Interface-Comparer-Configuration)
 
-You can also control the implementation of the `IComparer` object being used for a specific property type. See [Customize Property Value Comparison](Customize-Property-Value-Comparison).
+You can also control the implementation of the `IComparer` object being used for a specific property type. See [Property Value Comparison Customization](Property-Value-Comparison-Customization).
