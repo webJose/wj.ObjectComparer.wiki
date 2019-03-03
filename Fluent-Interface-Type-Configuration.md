@@ -46,7 +46,7 @@ poConfig.IgnoreProperty(src => src.Id, IgnorePropertyOptions.IgnoreForOthers)
     //Etc.  You get it, right?
     .MapProperty(src => src.ModifiedOn, dst => dst.ModifiedDate)
     .IgnoreProperty(src => src.CreatedBy)
-    //Switch to the specific PurchaseOrder--PurchaseOrderDto
+    //Switch to the specific PurchaseOrder--PurchaseOrderDto.
     .ForType<PurchaseOrderDto>()
     .MapProperty(src => src.CreatedOn, dst => dst.RecordCreated);
 ```

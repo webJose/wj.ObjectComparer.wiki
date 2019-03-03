@@ -24,7 +24,7 @@ public static void Main(string[] args)
 
 ## IgnoreForComparisonAttribute Attribute
 
-The `IgnoreForComparisonAttribute` attribute is used to ignore a property when objects of the data type are compared against an undefine, or otherwise unlisted number of types, or when compared against objects of the same type, or both.
+The `IgnoreForComparisonAttribute` attribute is used to ignore a property when objects of the data type are compared against an undefined, or otherwise unlisted number of types, or when compared against objects of the same type, or both.
 
 It is very simple to use, and provides three possible scenarios via three possible values.  The following example shows the attribute used in all possible scenarios.
 
@@ -40,7 +40,7 @@ public class PurchaseOrder
     [IgnoreForComparison(IgnorePropertyOptions.IgnoreForSelf)]
     public DateTime? ModifiedOn { get; set; }
 
-    //Ignore thet property when purchase orders are compared against any other object.
+    //Ignore the property when purchase orders are compared against any other object.
     [IgnoreForComparison(IgnorePropertyOptions.IgnoreForAll)]
     public byte[] RowVersion { get; set; }
 }
@@ -48,14 +48,14 @@ public class PurchaseOrder
 
 ## PropertyMapAttribute Attribute
 
-The `PropertyMapAttribute` attribute is used to either ignore a property when an object of the data type is compared against a specific data type, or to map the property to a property in the target data type with a different name.  It is also possible to specify a property with the same name if string coercion is requested and you need to specify format strings.  This topic is not discussed here, but you can read all about it in the [String Coercion](String-Coercion) wiki page.
+The `PropertyMapAttribute` attribute is used to either ignore a property when an object of the data type is compared against another of a specific data type, or to map the property to a property in the target data type with a different name.  It is also possible to specify a property with the same name if string coercion is requested and you need to specify format strings.  This topic is not discussed here, but you can read all about it in the [String Coercion](String-Coercion) wiki page.
 
 It is once more, very simple to use and when mapping to a property, string coercion may be specified.  Because a property map is tied to a specific target type, more property maps may be added, one for each target data type.
 
 ```c#
 public class PurchaseOrder
 {
-    //Ignore thet property when purchase orders are compared against purchase order viewmodels.
+    //Ignore the property when purchase orders are compared against purchase order viewmodels.
     [PropertyMap(typeof(PurchaseOrderVM), PropertyMapOperation.IgnoreProperty)]
     public long Id { get; set; }
 
@@ -74,7 +74,7 @@ public class PurchaseOrder
 
 ## ScanForPropertyComparisonAttribute Attribute
 
-The last attribute to discuss is the `ScanForPropertyComparisonAttribute` attribute.  It is meant to save you from many calls to of the `Scanner.RegisterType()` method.  Apply the `ScanForPropertyComparisonAttribute` to each data type that will be involved in per-property object comparison.  Then instead of calling the `RegisterType()` method multiple times, simply call the `ScanAssembly()` method just once.  This will register any types marked with the attribute.
+The last attribute to discuss is the `ScanForPropertyComparisonAttribute` attribute.  It is meant to save you from many calls to of the `Scanner.RegisterType()` method.  Apply the `ScanForPropertyComparisonAttribute` attribute to each data type that will be involved in per-property object comparison.  Then instead of calling the `RegisterType()` method multiple times, simply call the `ScanAssembly()` method just once.  This will register any types marked with the attribute.
 
 ```c#
 //Do this for every data type that will be involved in property comparison.
@@ -89,7 +89,7 @@ public static void Main(string[] args)
     //all other types to be scanned are in that same assembly.
     Scanner.ScanAssembly(typeof(PurchaseOrder).Assembly);
     //If the project is simple enough and all data types to be scanned are in the same project (assembly),
-    //Then you may also do this:
+    //then you may also do this:
     Scanner.ScanAssembly(Assembly.GetExecutingAssembly());
 }
 ```

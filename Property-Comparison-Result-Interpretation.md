@@ -19,7 +19,7 @@ var results = oc.Compare(op1, op2, out isDifferent);
 //Either way, the isDifferent variable contains the sought Boolean value.
 ```
 
-Once the comparison result is obtained in the example above, the isDifferent variable contains the overall judgement:  It will be `True` if at least one property value comparison yielded a `ComparisonResult.NotEqual` value; it will be `False` otherwise.  For detailed information read the section entitled [The Result Property](#The-Result-Property).
+Once the comparison result is obtained in the example above, the `isDifferent` variable contains the overall judgement:  It will be `True` if at least one property value comparison yielded a `ComparisonResult.NotEqual` value; it will be `False` otherwise.  For detailed information read the section entitled [The Result Property](#The-Result-Property).
 
 ## Individual Property Comparison Results
 
@@ -47,7 +47,7 @@ This class represents an individual property comparison result.  It contains sev
 | Value1 | The source property's value obtained and actually used in the comparison. |
 | Value2 | The target property's value obtained and actually used in the comparison. |
 | MapUsed | A `PropertyMap` object that the comparison routine deemed appropriate to use. |
-| Exception | If value comparison for any reason throws an exception, that exception object will be available through this property. |
+| Exception | If value comparison or string coercion for any reason throws an exception, that exception object will be available through this property. |
 
 In production code, 99% of the time you will only be interested in `Result` property, and maybe the `Exception` property.
 
@@ -118,8 +118,8 @@ if ((pcr.Result & ComparisonResult.NoComparer) == ComparisonResult.NoComparer)
 }
 ```
 
-If you remember correctly, you will remember that comparison uses `IComparer` objects to perform comparison.  For any data type, the .Net framework will attempt to obtain one based on the data type's `IComparable` implementation.  If no such implementation exists, the comparison routine will not be able to determine inequality, and it will default to test for equality.  This means that the result will either be `ComparisonResult.Equal` or `ComparisonResult.NotEqual`, and it will honor the data type's `IEquatable` implementation if availabe, and if not, it will default to reference equality for class types and field equality for struct types.  Once the comparison routine has determined that the values cannot be compared for inequality, the value `ComparisonResult.NoComparer` will be included.  This means that `ComparisonResult.Equal` may appear alone or combined with `ComparisonResult.NoComparer`, but `ComparisonResult.NotEqual` will never appear alone and it will always be a part of `ComparisonResult.LessThan` or `ComparisonResult.GreaterThan`, or will be combined with `ComparisonResult.NoComparer`.
+If you remember correctly, you will remember that the comparison routine uses `IComparer` objects to perform comparison.  For any data type, the .Net Framework will attempt to obtain one based on the data type's `IComparable` implementation.  If no such implementation exists, the comparison routine will not be able to determine inequality, and it will default to test for equality.  This means that the result will either be `ComparisonResult.Equal` or `ComparisonResult.NotEqual`, and it will honor the data type's `IEquatable` implementation if availabe, and if not, it will default to reference equality for class types and field equality for struct types.  Once the comparison routine has determined that the values cannot be compared for inequality, the value `ComparisonResult.NoComparer` will be included.  This means that `ComparisonResult.Equal` may appear alone or combined with `ComparisonResult.NoComparer`, but `ComparisonResult.NotEqual` will never appear alone and it will always be a part of `ComparisonResult.LessThan` or `ComparisonResult.GreaterThan`, or will be combined with `ComparisonResult.NoComparer`.
 
 Wow, that was a lot, I think.  Hopefully it is not an overly complex explanation.
 
-Finally, let's talk about the `StringCoercionException` and `ComparisonException`.  Their only purpose is to exactly pinpoint where in the comparison process the exception took place.  Currently the algorithm only traps exceptions at two points:  String Coercion, and Comparison.  The specific exception enumeration values simply exist to provide this information.  The values actually contain the `Exception` value, so if all you care about is whether or not an exception occurred, you are probably better off simply testing for `Exception`.
+Finally, let's talk about the `StringCoercionException` and `ComparisonException`.  Their only purpose is to exactly pinpoint where in the comparison process the exception took place.  Currently the algorithm only traps exceptions at two points:  String Coercion, and Comparison.  These specific exception enumeration values simply exist to provide this information.  The values actually contain the `Exception` value, so if all you care about is whether or not an exception occurred, you are probably better off simply testing for `Exception`.
